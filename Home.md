@@ -1,1 +1,1 @@
-  <h3> Welcome to the github.io wiki!
+  <h2> Welcome to the github.io wiki!
