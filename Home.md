@@ -1,1 +1,1 @@
-  <h1><color=red> Welcome to the github.io wiki!
+  <h1><font color=red> Welcome to the github.io wiki!
