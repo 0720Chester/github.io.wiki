@@ -23,4 +23,5 @@ ios::sync_with_stdio(false);
     cin.tie(nullptr);
     cout.tie(nullptr);
 ```
-
+# **模板**
+**1.数据结构**
