@@ -17,4 +17,10 @@ int read() {
     return x*w;
 }
 ```
-2.
+2.关流
+```
+ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    cout.tie(nullptr);
+```
+
