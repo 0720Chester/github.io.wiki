@@ -81,3 +81,66 @@ ios::sync_with_stdio(false);
 }
 ```
 * 树的遍历
+![image](https://github.com/user-attachments/assets/c0707c69-a128-4a15-96f1-6b01c0f2ab30)
+```
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+typedef struct tree {
+    int left;
+    int right;
+    int fatherNode;
+}tree;
+vector<tree> trees(100010);
+void _front(int x) {
+    if (x==0) return;
+    cout << x << " ";
+    if (trees[x].left != 0) {
+        _front(trees[x].left);
+    }
+    if (trees[x].right != 0) {
+        _front(trees[x].right);
+    }
+}
+void _medium(int x) {
+    if (x==0) return;
+    if (trees[x].left != 0) {
+        _medium(trees[x].left);
+    }
+    cout<< x<<" ";
+    if (trees[x].right != 0) {
+        _medium(trees[x].right);
+    }
+}
+void _back(int x) {
+    if (x==0) return;
+    if (trees[x].left != 0) {
+        _back(trees[x].left);
+    }
+    if (trees[x].right != 0) {
+        _back(trees[x].right);
+    }
+    cout<< x<<" ";
+}
+
+int main() {
+int n;
+    cin >> n;
+    int root=1;
+    for (int i=1;i<=n;i++) {
+        int x,y;
+        cin >> x >> y;
+        if (i==1) {trees[root].left=x; trees[root].right=y;}
+        else {trees[i].left=x; trees[i].right=y;}
+    }
+    _front(root);
+    cout << endl;
+    _medium(root);
+    cout << endl;
+    _back(root);
+    return 0;
+}
+```
