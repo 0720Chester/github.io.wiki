@@ -311,6 +311,7 @@ int main() {
 }
 ```
 * 最短路
+
 （1）Dijkstra算法
 ```
 #include <iostream>
@@ -371,6 +372,68 @@ int main() {
     dijkstra(n, s);
     for (int i = 1; i <= n; i++) {
         cout << dis[i] << " ";
+    }
+    return 0;
+}    
+```
+（2）SPFA算法
+```
+#include <iostream>
+#include <vector>
+#include <queue>
+#include <cstring>
+
+using namespace std;
+
+typedef struct edge {
+    int to;
+    int weight;
+} edge;
+int n, m;
+vector<edge> mp[1510];
+const int N = 1510;
+bool vis[N];
+int dis[N];
+void SPFA(int x) {
+    fill(dis + 1, dis + 1 + n, 0x7ffff);
+    queue<int> q;
+    vis[x] = true;
+    q.push(x);
+    dis[x] = 0;
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        vis[u] = false;
+        for (int i = 0; i < mp[u].size(); i++) {
+            int v = mp[u][i].to;
+            int w = mp[u][i].weight;
+            if (dis[v] > dis[u] + w) {
+                dis[v] = dis[u] + w;
+                if (!vis[v]) {
+                    q.push(v);
+                    vis[v] = true;
+                }
+            }
+        }
+    }
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    cout.tie(nullptr);
+    cin >> n >> m;
+    memset(vis, false, sizeof(vis));
+    for (int i = 1; i <= m; i++) {
+        int u, v, w;
+        cin >> u >> v >> w;
+        mp[u].push_back({v, -w});
+    }
+    SPFA(1);
+    if (dis[n] == 0x7ffff) {
+        cout << "-1";
+    } else {
+        cout << -dis[n];
     }
     return 0;
 }    
