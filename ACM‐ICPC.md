@@ -1,12 +1,10 @@
 # _**警告 vector记得resize**_
 
 # 输入与输出
-1.快速读入
-`
-
+`1.快速读入
 int read() {
-
-    int x=0,w=1;
+ 
+   int x=0,w=1;
 
     char ch=0;
 
@@ -27,17 +25,4 @@ int read() {
     }
 
     return x*w;
-
-}
-`
-
-2.关流
-`
-
-ios::sync_with_stdio(false);
-
-    cin.tie(nullptr);
-
-    cout.tie(nullptr);
-
-`
+}`
