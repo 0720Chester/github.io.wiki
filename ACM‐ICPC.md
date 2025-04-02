@@ -226,3 +226,39 @@ int main() {
     return 0;
 }
 ```
+* 并查集
+![image](https://github.com/user-attachments/assets/87a1dd1e-96a5-477e-b84a-3102b36c46d2)
+```
+#include <iostream>
+#include <vector>
+#include <map>
+
+using namespace std;
+
+const int N=5010;
+int f[N];
+int find(int x) {
+    return x==f[x]?x:f[x]=find(f[x]);
+}
+
+int main() {
+ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    cout.tie(nullptr);
+    int n,m,p;
+    cin>>n>>m>>p;
+    for(int i=1;i<=n;i++) f[i]=i;
+    while(m--) {
+        int x,y;
+        cin>>x>>y;
+        f[find(x)]=find(y);
+    }
+    while(p--) {
+        int x,y;
+        cin>>x>>y;
+        if(find(y)==find(x)) cout<<"Yes"<<endl;
+        else cout<<"No"<<endl;
+    }
+    return 0;
+}
+```
