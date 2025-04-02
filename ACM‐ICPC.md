@@ -14,7 +14,7 @@
         ch=getchar();
     }
     return x*w;
-}
+}``````
 2.关流
 ```ios::sync_with_stdio(false);
     cin.tie(nullptr);
