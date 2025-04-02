@@ -144,3 +144,85 @@ int n;
     return 0;
 }
 ```
+* 线段树
+![image](https://github.com/user-attachments/assets/be6f90e5-b71e-4f1e-bbee-9d55b0d7ead3)
+
+```
+#include <iostream>
+
+using namespace std;
+
+const long long N=100010;
+long long d[N*4];
+long long arr[N];
+long long tag[N*4];
+void build(long long left,long long right,long long root) {
+    if(left==right) {
+        d[root]=arr[left];
+    } else {
+        long long mid=(left+right)/2;
+        build(left,mid,root*2);
+        build(mid+1,right,root*2+1);
+        d[root]=d[root*2]+d[root*2+1];
+    }
+}
+long long getSum(long long l,long long r,long long left,long long right,long long root) {
+    if (l<=left && right<=r) return d[root];
+    long long mid=left+(right-left)/2;
+    long long sum=0;
+    if (tag[root] && left!=right) {
+        d[root*2] += tag[root]*(mid-left+1);
+        d[root*2+1] += tag[root]*(right-mid);
+        tag[root*2] += tag[root];
+        tag[root*2+1] += tag[root];
+        tag[root] = 0;
+    }
+    if (l <= mid) sum += getSum(l, r, left, mid, root*2);
+    if (r > mid) sum += getSum(l, r, mid+1, right, root*2+1);
+    return sum;
+}
+void update(long long l,long long r,long long delta,long long left,long long right,long long root) {
+    if(l<=left && right<=r) {
+        d[root] += (right-left+1)*delta;
+        tag[root] += delta;
+        return;
+    }
+    long long mid=left+(right-left)/2;
+    if (tag[root] && left!=right) {
+        d[root*2] += tag[root]*(mid-left+1);
+        d[root*2+1] += tag[root]*(right-mid);
+        tag[root*2] += tag[root];
+        tag[root*2+1] += tag[root];
+        tag[root] = 0;
+    }
+    if (l <= mid) update(l, r, delta, left, mid, root*2);
+    if (r > mid) update(l, r, delta, mid+1, right, root*2+1);
+    d[root] = d[root*2] + d[root*2+1];
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    cout.tie(nullptr);
+    long long n, m;
+    cin >> n >> m;
+    for(long long i=1; i<=n; i++) {
+        cin >> arr[i];
+    }
+    build(1, n, 1);
+    while(m--) {
+        long long op;
+        cin >> op;
+        if(op == 1) {
+            long long x, y, k;
+            cin >> x >> y >> k;
+            update(x, y, k, 1, n, 1);
+        } else if(op == 2) {
+            long long x, y;
+            cin >> x >> y;
+            cout << getSum(x, y, 1, n, 1) << endl;
+        }
+    }
+    return 0;
+}
+```
