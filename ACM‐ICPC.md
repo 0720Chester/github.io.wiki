@@ -25,3 +25,5 @@ ios::sync_with_stdio(false);
 ```
 # **模板**
 **1.数据结构**
+* 单向链表
+![image](https://github.com/user-attachments/assets/526aa0ee-478a-4acf-b550-3d6a7707ca9e)
