@@ -30,3 +30,14 @@ int read() {
 
 }
 `
+
+2.关流
+`
+
+ios::sync_with_stdio(false);
+
+    cin.tie(nullptr);
+
+    cout.tie(nullptr);
+
+`
