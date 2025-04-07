@@ -1,9 +1,6 @@
 # _**警告 vector记得resize**_
 # _**警告 记得开long long**_
-# _**import sys
-sys.set_int_max_str_digits(1000000)
-Python中高精度处理
-**_
+# _**import sys   sys.set_int_max_str_digits(1000000)   Python中高精度处理**_
 
 # 输入与输出
 1.快速读入
