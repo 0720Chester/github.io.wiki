@@ -232,3 +232,81 @@ int main(){
     return 0;
 }
 ```
+* 最小生成树
+![image](https://github.com/user-attachments/assets/080601dc-e6f0-4094-9d70-36928e1cf53a)
+```
+#include <iostream>
+#include <vector>
+#include <queue>
+#include <cstring>
+
+using namespace std;
+
+const int N=5005;
+int n,m;
+typedef struct node{
+    int distance;
+    int to;
+    bool operator>(const node& b) const
+    {
+        return distance > b.distance;
+    }
+}node;
+typedef struct edge{
+    int to;
+    int weight;
+}edge;
+vector<vector<edge> > mp;
+bool vis[N];
+int dist[N];
+priority_queue<node,vector<node>,greater<node> > q;
+long long ans=0;
+void prim(int n,int start) 
+{
+    memset(vis,false,sizeof(vis));
+    fill(dist+1,dist+n+1,0x3f3f3f3f);
+    dist[start]=0;
+    int sum=0;
+    q.push({0,start});
+    while(!q.empty()) {
+        int u=q.top().to;
+        int d=q.top().distance;
+        q.pop();
+        if(vis[u]) continue;
+        vis[u]=true;
+        sum+=d;
+        for(int i=0;i<mp[u].size();i++) {
+            int v=mp[u][i].to;
+            int w=mp[u][i].weight;
+            if (!vis[v]&&w<dist[v]) {
+                dist[v]=w;
+                q.push({dist[v],v});
+            }
+        }
+    }
+    for (int i=1;i<=n;i++) {
+        if (!vis[i]) {
+        cout<<"orz"<<endl;
+        return;
+        }
+    }
+    cout<<sum<<endl;
+}
+
+int main() 
+{
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    cout.tie(nullptr);
+    cin>>n>>m;
+    mp.resize(n+1);
+    for(int i=0;i<m;i++) {
+        int u,v,w;
+        cin>>u>>v>>w;
+        mp[u].push_back(edge{v,w});
+        mp[v].push_back(edge{u,w});
+    }
+    prim(n,1);
+    return 0;
+}
+```
