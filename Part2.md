@@ -173,3 +173,62 @@ int main() {
     return 0;
 }    
 ```
+* Floyd
+![image](https://github.com/user-attachments/assets/b5fd53bb-4472-4d79-9eb7-f5022a35e0b3)
+```
+#include<bits/stdc++.h>
+using namespace std;
+const int maxn=100+10;
+const int INF=0x3f3f3f3f;
+struct Edge{
+    int to,weight;
+};
+vector<Edge> graph[maxn];//邻接表存储图
+int dist[maxn][maxn];//存储最短路径
+void Floyd(int n){
+    //初始化dist数组
+    for(int i=1;i<=n;i++){
+        for(int j=1;j<=n;j++){
+            if(i==j) dist[i][j]=0;
+            else dist[i][j]=INF;
+        }
+    }
+    //用邻接表重置dist数组
+    for(int i=1;i<=n;i++){
+        for(auto &edge:graph[i]){
+            int j=edge.to;
+            int w=edge.weight;
+            dist[i][j]=min(dist[i][j],w);
+            dist[j][i]=min(dist[j][i],w);
+        }
+    }
+    //Floyd算法核心
+    for(int k=1;k<=n;k++){
+        for(int i=1;i<=n;i++){
+            for(int j=1;j<=n;j++){
+                if(dist[i][k]!=INF&&dist[k][j]!=INF){
+                    dist[i][j]=min(dist[i][j],dist[i][k]+dist[k][j]);
+                }
+            }
+        }
+    }
+}
+int main(){
+    int n,m;
+    cin>>n>>m;
+    for(int i=0;i<m;i++){
+        int u,v,w;
+        cin>>u>>v>>w;
+        graph[u].push_back({v,w});
+        graph[v].push_back({u,w});
+    }
+    Floyd(n);
+    for(int i=1;i<=n;i++){
+        for(int j=1;j<=n;j++){
+            cout<<dist[i][j]<<" ";
+        }
+        cout<<endl;
+    }
+    return 0;
+}
+```
