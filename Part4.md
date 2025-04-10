@@ -44,3 +44,38 @@ cout << '\n';
 return 0;
 }
 ```
+* 哈希
+![image](https://github.com/user-attachments/assets/dbbb6dc0-086f-4487-8fa7-9554d4d9d647)
+```
+#include <iostream>
+#include <string>
+#include <algorithm>
+using namespace std;
+string s;
+long long mod=212370440130137957ll;
+long long hashe(string s){    
+long long ans=0;    
+long long len=s.length();    
+for(int i=0;i<len;i++){        
+ans=(ans*131+(long long)s[i])%mod+233317;    
+}    
+return ans;
+}
+int main(){    
+int n;    
+cin>>n;    
+long long a[10010];    
+for(int i=0;i<n;i++){        
+string c;        
+cin>>c;        
+a[i]=hashe(c);    
+}    
+long long ans=0;    
+sort(a,a+n);    
+for(int i=0;i<n;i++){        
+if(a[i]!=a[i+1]) ans++;    
+}    
+cout<<ans<<endl;    
+return 0;
+}
+```
