@@ -1,5 +1,6 @@
 # _**警告 vector记得resize**_
 # _**警告 记得开long long**_
+# _**a,b=map(int,input().split())**_
 # _**import sys   sys.set_int_max_str_digits(1000000)   Python中高精度处理**_
 
 # 输入与输出
